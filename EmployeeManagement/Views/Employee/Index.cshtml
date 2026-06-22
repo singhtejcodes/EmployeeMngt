@@ -1,0 +1,35 @@
+﻿@model List<EmployeeManagement.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+<h2>Employees</h2>
+<a class="btn btn-primary mb-3" href="/Employee/Create">Add New Employee</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Eid</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Eid</td>
+                <td>@emp.Name</td>
+                <td>@emp.Age</td>
+                <td>@emp.Position</td>
+                <td>@emp.Salary</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Employee/Edit/@emp.Eid">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Employee/Delete/@emp.Eid" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
